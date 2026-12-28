@@ -1,0 +1,44 @@
+/* ============ DESIGN TOKENS ============ */
+:root {
+  --bg: #FFFFFF;
+  --bone: #F4F1EA;
+  --ink: #111111;
+  --accent: #E9C46A;
+  --muted: #6E6A62;
+  --line: #E0DCD3;
+  --white: #FFFFFF;
+  --font: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --pad: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* ============ BASE ============ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 1rem/1.5 var(--font); color: var(--ink); background: var(--bg); }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+button:disabled { cursor: not-allowed; opacity: .4; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+fieldset { border: 0; }
+
+/* ============ MARQUEE ============ */
+.marquee { overflow: hidden; white-space: nowrap; background: var(--ink); color: var(--white); font-size: .75rem; letter-spacing: .15em; padding: .4rem 0; }
+.marquee__track { display: inline-block; padding-left: 100%; animation: marquee 22s linear infinite; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+
+/* ============ HEADER AND FOOTER ============ */
+.header {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  height: 4.5rem; padding: 0 var(--pad); border-bottom: 1px solid var(--ink);
+}
+.header__nav { display: none; gap: 1.5rem; font-size: .8rem; text-transform: uppercase; }
+.header__logo { grid-column: 2; font-size: 1.35rem; font-weight: 700; letter-spacing: .12em; }
+.header__icons { grid-column: 3; justify-self: end; }
+.header__cart { position: relative; padding: .5rem; }
+.header__cart svg { display: block; width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.header__badge {
+  position: absolute; top: 0; right: -.25rem; min-width: 1.25rem; height: 1.25rem;
+  border-radius: 1rem; background: var(--accent); font-size: .75rem; font-weight: 700; line-height: 1.25rem; text-align: center;
+}
+.footer { padding: 2rem var(--pad); border-top: 1px solid var(--ink); font-size: .8rem; color: var(--muted); }
+@media (min-width: 768px) { .header__nav { display: flex; } }
