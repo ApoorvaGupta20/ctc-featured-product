@@ -251,6 +251,46 @@ function setupDrawer() {
   });
   $("cart-list").addEventListener("click", onCartClick);
 }
+/* ============ RELATED CAROUSEL ============ */
+// Creates the four cards inside #related-track
+function buildRelated() {
+  RELATED.forEach((item) => {
+    const card = document.createElement("li");
+    card.className = "card";
+    card.innerHTML = `
+      <img class="card__image" src="${item.image}" alt="${item.title}" width="800" height="1000" loading="lazy">
+      <h3 class="card__title">${item.title}</h3>
+      <p class="card__label">${item.label}</p>
+      <p>${formatPrice(item.price)}</p>`;
+    addFallback(card.querySelector("img"));
+    $("related-track").appendChild(card);
+  });
+}
+
+// Scrolls #related-track by exactly one card plus the gap
+function scrollByCard(direction) {
+  const track = $("related-track");
+  const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+  const width = track.querySelector(".card").getBoundingClientRect().width;
+  track.scrollBy({ left: direction * (width + gap), behavior: "smooth" });
+}
+
+// Disables an arrow when there is nothing more to scroll that way
+function updateArrows() {
+  const track = $("related-track");
+  $("prev").disabled = track.scrollLeft <= 1;
+  $("next").disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+}
+
+// Connects the arrows. Left and right keys work natively on the focused track.
+function setupCarousel() {
+  buildRelated();
+  $("prev").addEventListener("click", () => scrollByCard(-1));
+  $("next").addEventListener("click", () => scrollByCard(1));
+  $("related-track").addEventListener("scroll", updateArrows);
+  window.addEventListener("resize", updateArrows);
+  updateArrows();
+}
 /* ============ RENDER ============ */
 // Redraws every changing part of the page from "state"
 function render() {
@@ -270,4 +310,5 @@ $("qty-minus").addEventListener("click", () => changeQty(-1));
 $("qty-plus").addEventListener("click", () => changeQty(1));
 $("add-button").addEventListener("click", addToCart);
 setupDrawer();
+setupCarousel();
 render();
