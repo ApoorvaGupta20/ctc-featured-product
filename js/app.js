@@ -186,6 +186,71 @@ function bumpBadge() {
   void badge.offsetWidth; // forces the browser to notice the removal
   badge.classList.add("header__badge--bump");
 }
+/* ============ CART DRAWER ============ */
+// Highest quantity for one cart item: up to 9, and never more than the stock
+const maxItemQty = (item) => Math.min(9, getColor(item.colorId).stock[item.size]);
+
+// Handles the −, + and Remove buttons inside #cart-list
+function onCartClick(event) {
+  const button = event.target.closest("button");
+  if (!button) return;
+
+  const { action } = button.dataset;
+  const index = Number(button.dataset.index);
+  const item = state.cart[index];
+
+  if (action === "plus") item.qty = Math.min(maxItemQty(item), item.qty + 1);
+  if (action === "minus") item.qty = Math.max(1, item.qty - 1);
+  if (action === "remove") state.cart.splice(index, 1);
+
+  state.qty = 1;
+  render(); // updates the list, total, header badge and sizes together
+
+  // keep keyboard focus where it was, because the list was rebuilt
+  const same = $("cart-list").querySelector(`[data-action="${action}"][data-index="${index}"]`);
+  if (same && !same.disabled) same.focus();
+  else $("drawer-close").focus();
+}
+
+// Rebuilds the list and total inside the #drawer dialog
+function renderCart() {
+  const list = $("cart-list");
+  list.innerHTML = "";
+  if (!state.cart.length) list.innerHTML = "<li>Your cart is empty.</li>";
+
+  state.cart.forEach((item, index) => {
+    const color = getColor(item.colorId);
+    const row = document.createElement("li");
+    row.className = "drawer__item";
+    row.innerHTML = `
+      <img src="${color.image}" alt="" width="64" height="80">
+      <div>
+        <strong>${PRODUCT.name}</strong>
+        <p>${color.name} · ${item.size}</p>
+        <div class="drawer__qty">
+          <button type="button" data-action="minus" data-index="${index}" aria-label="Decrease quantity" ${item.qty <= 1 ? "disabled" : ""}>−</button>
+          <span>${item.qty}</span>
+          <button type="button" data-action="plus" data-index="${index}" aria-label="Increase quantity" ${item.qty >= maxItemQty(item) ? "disabled" : ""}>+</button>
+        </div>
+        <button type="button" class="drawer__remove" data-action="remove" data-index="${index}">Remove</button>
+      </div>`;
+    addFallback(row.querySelector("img"));
+    list.appendChild(row);
+  });
+  $("cart-total").textContent = `Total: ${formatPrice(cartCount() * PRODUCT.price)}`;
+}
+
+// Opens and closes the drawer. <dialog> gives us Esc and focus handling.
+function setupDrawer() {
+  const drawer = $("drawer");
+  $("cart-button").addEventListener("click", () => drawer.showModal());
+  $("drawer-close").addEventListener("click", () => drawer.close());
+  // a click on the dark backdrop targets the dialog itself
+  drawer.addEventListener("click", (event) => {
+    if (event.target === drawer) drawer.close();
+  });
+  $("cart-list").addEventListener("click", onCartClick);
+}
 /* ============ RENDER ============ */
 // Redraws every changing part of the page from "state"
 function render() {
@@ -194,6 +259,7 @@ function render() {
   renderStockNote();
   renderBuy();
   renderBadge();
+  renderCart();
 }
 
 /* ============ START ============ */
@@ -203,4 +269,5 @@ buildSizes();
 $("qty-minus").addEventListener("click", () => changeQty(-1));
 $("qty-plus").addEventListener("click", () => changeQty(1));
 $("add-button").addEventListener("click", addToCart);
+setupDrawer();
 render();

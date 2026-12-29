@@ -55,6 +55,14 @@
     </section>
   </main>
   <footer class="footer">© Maison Noor. A demo storefront built for an assignment.</footer>
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer__head">
+      <h2 id="drawer-title">Your cart</h2>
+      <button type="button" class="drawer__close" id="drawer-close" aria-label="Close cart">✕</button>
+    </div>
+    <ul class="drawer__list" id="cart-list"></ul>
+    <p class="drawer__total" id="cart-total"></p>
+  </dialog>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
 </body>

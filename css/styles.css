@@ -85,3 +85,19 @@ fieldset { border: 0; }
 .buy__button:hover:not(:disabled) { background: var(--accent); color: var(--ink); }
 .header__badge--bump { animation: bump .4s; }
 @keyframes bump { 50% { transform: scale(1.5); } }
+/* ============ CART DRAWER ============ */
+.drawer {
+  margin: 0 0 0 auto; width: min(24rem, 90vw); height: 100%; max-height: 100%;
+  padding: 1.5rem; border: 0; border-left: 1px solid var(--ink); color: var(--ink);
+}
+.drawer[open] { animation: slide-in .3s ease-out; }
+.drawer::backdrop { background: rgba(17, 17, 17, .5); }
+@keyframes slide-in { from { transform: translateX(100%); } }
+.drawer__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.drawer__close { font-size: 1.25rem; padding: .5rem; }
+.drawer__item { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.drawer__item img { width: 4rem; height: 5rem; object-fit: cover; }
+.drawer__remove { text-decoration: underline; color: var(--muted); }
+.drawer__qty { display: flex; align-items: center; gap: .75rem; margin: .4rem 0; }
+.drawer__qty button { width: 2rem; height: 2rem; border: 1px solid var(--ink); }
+.drawer__total { margin-top: 1.5rem; font-weight: 700; }
