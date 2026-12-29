@@ -74,13 +74,62 @@ function selectColor(colorId) {
   swapImage();
   render();
 }
+/* ============ SIZE AND STOCK ============ */
+// Stock left = stock in the data minus what is already in the cart
+function stockLeft(size, colorId = state.colorId) {
+  const inCart = state.cart.find((item) => item.colorId === colorId && item.size === size);
+  return getColor(colorId).stock[size] - (inCart ? inCart.qty : 0);
+}
+
+// Creates one radio button per size inside #sizes (done once)
+function buildSizes() {
+  PRODUCT.sizes.forEach((size) => {
+    const label = document.createElement("label");
+    label.className = "size";
+    label.innerHTML = `
+      <input class="size__input" type="radio" name="size" value="${size}">
+      <span class="size__box">${size}</span>`;
+    $("sizes").appendChild(label);
+  });
+  $("sizes").addEventListener("change", (event) => {
+    state.size = event.target.value;
+    render();
+  });
+}
+
+// Disables sold-out sizes in #sizes for the selected colour
+function renderSizes() {
+  $("sizes").querySelectorAll("input").forEach((input) => {
+    input.disabled = stockLeft(input.value) === 0;
+    input.checked = input.value === state.size;
+  });
+}
+
+// Writes the availability message into #stock-note.
+// A chosen size is never changed for the shopper, only explained.
+function renderStockNote() {
+  let message = "Select a size";
+  let isSoldOut = false;
+  if (state.size) {
+    const left = stockLeft(state.size);
+    isSoldOut = left === 0;
+    if (isSoldOut) message = `Out of stock in ${state.size} for this colour`;
+    else if (left <= 2) message = `Only ${left} left in ${state.size}`;
+    else message = `${state.size} is in stock`;
+  }
+  $("stock-note").textContent = message;
+  $("stock-note").classList.toggle("product__stock--out", isSoldOut);
+}
 /* ============ RENDER ============ */
 // Redraws every changing part of the page from "state"
 function render() {
   $("color-name").textContent = getColor().name;
+  renderSizes();
+  renderStockNote();
 }
 
 /* ============ START ============ */
 showProduct();
 buildSwatches();
+buildSizes();
 render();

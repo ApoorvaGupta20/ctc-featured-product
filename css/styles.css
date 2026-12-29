@@ -68,3 +68,11 @@ fieldset { border: 0; }
 .swatch__input:checked + .swatch__dot { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
 .product__image { transition: opacity .2s, transform .4s; }
 .product__image--swapping { opacity: 0; transform: scale(1.04); }
+/* ============ SIZES ============ */
+#sizes { gap: .4rem; }
+.size__box { display: grid; place-items: center; min-width: 2.75rem; height: 3rem; border: 1px solid var(--ink); }
+.size__input:checked + .size__box { background: var(--ink); color: var(--white); }
+.size__input:disabled + .size__box { border-color: var(--line); color: var(--muted); text-decoration: line-through; cursor: not-allowed; }
+.size__input:checked:disabled + .size__box { background: var(--line); border-color: var(--ink); }
+.product__stock { min-height: 1.5em; font-weight: 500; }
+.product__stock--out { color: #A4231C; }
