@@ -34,11 +34,53 @@ function showProduct() {
   $("product-image").src = getColor().image;
 }
 
+/* ============ COLOUR SELECTOR ============ */
+// Creates one radio button per colour inside #swatches
+function buildSwatches() {
+  PRODUCT.colors.forEach((color) => {
+    const label = document.createElement("label");
+    label.className = "swatch";
+    label.title = color.name;
+    label.style.setProperty("--swatch", color.swatch);
+    label.innerHTML = `
+      <input class="swatch__input" type="radio" name="color" value="${color.id}" aria-label="${color.name}">
+      <span class="swatch__dot"></span>`;
+    label.querySelector("input").checked = color.id === state.colorId;
+    $("swatches").appendChild(label);
+  });
+  $("swatches").addEventListener("change", (event) => selectColor(event.target.value));
+}
+
+let swapTimer;
+
+// Fades the old photo out, changes #product-image, then fades it back in
+function swapImage() {
+  const img = $("product-image");
+  const color = getColor();
+  clearTimeout(swapTimer); // fast clicking: only the last colour wins
+  img.classList.add("product__image--swapping");
+  swapTimer = setTimeout(() => {
+    addFallback(img);
+    img.onload = () => img.classList.remove("product__image--swapping");
+    img.src = color.image;
+    img.alt = `${PRODUCT.name} in ${color.name}`;
+    if (img.complete) img.classList.remove("product__image--swapping");
+  }, 200);
+}
+
+// Saves the new colour, then updates the photo and the rest of the panel
+function selectColor(colorId) {
+  state.colorId = colorId;
+  swapImage();
+  render();
+}
 /* ============ RENDER ============ */
 // Redraws every changing part of the page from "state"
 function render() {
+  $("color-name").textContent = getColor().name;
 }
 
 /* ============ START ============ */
 showProduct();
+buildSwatches();
 render();
