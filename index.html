@@ -43,6 +43,14 @@
           <div class="options__list" id="sizes"></div>
         </fieldset>
         <p class="product__stock" id="stock-note" aria-live="polite"></p>
+        <div class="buy">
+          <div class="stepper" role="group" aria-label="Quantity">
+            <button type="button" class="stepper__button" id="qty-minus" aria-label="Decrease quantity">−</button>
+            <output class="stepper__value" id="qty-value">1</output>
+            <button type="button" class="stepper__button" id="qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="buy__button" id="add-button">Add to Cart</button>
+        </div>
       </div>
     </section>
   </main>

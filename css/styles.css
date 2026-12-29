@@ -76,3 +76,12 @@ fieldset { border: 0; }
 .size__input:checked:disabled + .size__box { background: var(--line); border-color: var(--ink); }
 .product__stock { min-height: 1.5em; font-weight: 500; }
 .product__stock--out { color: #A4231C; }
+/* ============ BUY ROW ============ */
+.buy { display: flex; gap: .75rem; }
+.stepper { display: flex; align-items: center; border: 1px solid var(--ink); }
+.stepper__button { width: 2.75rem; height: 3.25rem; }
+.stepper__value { width: 1.5rem; text-align: center; }
+.buy__button { flex: 1; background: var(--ink); color: var(--white); border: 1px solid var(--ink); text-transform: uppercase; font-weight: 700; letter-spacing: .08em; }
+.buy__button:hover:not(:disabled) { background: var(--accent); color: var(--ink); }
+.header__badge--bump { animation: bump .4s; }
+@keyframes bump { 50% { transform: scale(1.5); } }

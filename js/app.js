@@ -72,6 +72,7 @@ function swapImage() {
 function selectColor(colorId) {
   state.colorId = colorId;
   swapImage();
+  state.qty = 1;
   render();
 }
 /* ============ SIZE AND STOCK ============ */
@@ -93,6 +94,7 @@ function buildSizes() {
   });
   $("sizes").addEventListener("change", (event) => {
     state.size = event.target.value;
+    state.qty = 1;
     render();
   });
 }
@@ -120,16 +122,85 @@ function renderStockNote() {
   $("stock-note").textContent = message;
   $("stock-note").classList.toggle("product__stock--out", isSoldOut);
 }
+/* ============ QUANTITY AND ADD TO CART ============ */
+// Highest quantity allowed: up to 9, and never more than the stock left
+function maxQty() {
+  return state.size ? Math.min(9, stockLeft(state.size)) : 9;
+}
+
+// Changes quantity by +1 or -1, keeping it between 1 and the maximum
+function changeQty(step) {
+  state.qty = Math.max(1, Math.min(maxQty(), state.qty + step));
+  render();
+}
+
+let addedTimer;
+
+// Updates the stepper and the #add-button
+function renderBuy() {
+  const soldOut = Boolean(state.size) && stockLeft(state.size) === 0;
+  $("qty-value").textContent = state.qty;
+  $("qty-minus").disabled = state.qty <= 1;
+  $("qty-plus").disabled = state.qty >= maxQty();
+  $("add-button").disabled = soldOut;
+}
+
+// Shows "ADDED ✓" on the button for a moment
+function confirmAdded() {
+  const button = $("add-button");
+  clearTimeout(addedTimer);
+  button.textContent = "Added ✓";
+  addedTimer = setTimeout(() => (button.textContent = "Add to Cart"), 1500);
+}
+
+/* ============ CART STATE ============ */
+// Adds the current choice to state.cart, merging identical items
+function addToCart() {
+  if (!state.size) {
+    $("stock-note").textContent = "Please select a size first";
+    return;
+  }
+  const found = state.cart.find((item) => item.colorId === state.colorId && item.size === state.size);
+  if (found) found.qty += state.qty;
+  else state.cart.push({ colorId: state.colorId, size: state.size, qty: state.qty });
+
+  state.qty = 1;
+  confirmAdded();
+  render();
+  bumpBadge();
+}
+
+// Total number of pieces in the cart
+const cartCount = () => state.cart.reduce((sum, item) => sum + item.qty, 0);
+
+// Writes the count into the header badge
+function renderBadge() {
+  $("cart-count").textContent = cartCount();
+  $("cart-button").setAttribute("aria-label", `Open cart, ${cartCount()} items`);
+}
+
+// Restarts the CSS "pop" animation on the badge
+function bumpBadge() {
+  const badge = $("cart-count");
+  badge.classList.remove("header__badge--bump");
+  void badge.offsetWidth; // forces the browser to notice the removal
+  badge.classList.add("header__badge--bump");
+}
 /* ============ RENDER ============ */
 // Redraws every changing part of the page from "state"
 function render() {
   $("color-name").textContent = getColor().name;
   renderSizes();
   renderStockNote();
+  renderBuy();
+  renderBadge();
 }
 
 /* ============ START ============ */
 showProduct();
 buildSwatches();
 buildSizes();
+$("qty-minus").addEventListener("click", () => changeQty(-1));
+$("qty-plus").addEventListener("click", () => changeQty(1));
+$("add-button").addEventListener("click", addToCart);
 render();
