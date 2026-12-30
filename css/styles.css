@@ -163,4 +163,3 @@ fieldset { border: 0; }
 #next::before { transform: translateX(-2px) rotate(135deg); }
 #prev:hover:not(:disabled), #next:hover:not(:disabled) { background: rgba(0, 0, 0, .65); }
 #prev:disabled, #next:disabled { opacity: .6; visibility: visible; }
-#prev:focus:not(:focus-visible), #next:focus:not(:focus-visible) { outline: none; }
