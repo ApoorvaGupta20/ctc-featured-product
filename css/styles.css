@@ -163,3 +163,8 @@ fieldset { border: 0; }
 #next::before { transform: translateX(-2px) rotate(135deg); }
 #prev:hover:not(:disabled), #next:hover:not(:disabled) { background: rgba(0, 0, 0, .65); }
 #prev:disabled, #next:disabled { opacity: .6; visibility: visible; }
+/* ===== laptop: photo in the middle of the left side ===== */
+@media (min-width: 1000px) {
+  .product .product__media { display: flex; justify-content: center; align-items: center; }
+  .product .product__image { margin: auto; object-position: center; }
+}
