@@ -2,7 +2,7 @@
 
 This is my submission for the Code To Couture Web Developer Intern assignment.
 
-**Live link:** 
+**Live link:** Live link: https://ctc-featured-product.vercel.app/
 
 I built a product section for a made-up label, Maison Noor, using only HTML, CSS and vanilla JavaScript.
 
